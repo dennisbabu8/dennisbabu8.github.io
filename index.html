@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dennis &amp; Emy — Wedding Invitation</title>
+<meta name="description" content="Dennis &amp; Emy are getting married. Take the drive to the church on the mountain.">
+<meta property="og:title" content="Dennis &amp; Emy — Wedding Invitation">
+<meta property="og:description" content="Scroll along the road to the church on the mountain.">
+<meta name="theme-color" content="#b6c6ea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4eaec;
+  --ink:#3a3350;
+  --ink-soft:#6a5f7e;
+  --plum:#5b3f6e;
+  --gold:#b8913f;
+  --line:rgba(58,51,80,.22);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#1f1a2b; --ink:#efe6f2; --ink-soft:#bdb0cc; --plum:#e4cdf0; --gold:#d8b565; --line:rgba(239,230,242,.28);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#1f1a2b; --ink:#efe6f2; --ink-soft:#bdb0cc; --plum:#e4cdf0; --gold:#d8b565; --line:rgba(239,230,242,.28);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  font-weight:500;font-size:18px;line-height:1.4;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid #7a5bd0;outline-offset:3px;border-radius:4px}
+
+/* ---------- Journey (scroll-driven scene) ---------- */
+.journey{position:relative;height:700vh}
+.stage{position:sticky;top:0;height:100vh;height:100dvh;display:flex;justify-content:center}
+.frame{
+  --sky-ink:#3a3350; --sky-plum:#5b3f6e;
+  position:relative;height:100%;width:min(100vw,56vh);width:min(100vw,56dvh);
+  overflow:hidden;isolation:isolate;container-type:inline-size;
+  background:#c9d3ee;box-shadow:0 0 70px rgba(70,50,90,.22);
+}
+.frame::after{content:"";position:absolute;inset:0;z-index:7;pointer-events:none;box-shadow:inset 0 0 70px rgba(120,90,130,.2)}
+.scene{position:absolute;left:0;top:0;width:400px;height:800px;transform-origin:0 0}
+.layer{position:absolute;left:0;top:0;width:400px;height:800px;display:block;overflow:visible}
+.sky-a,.sky-b{position:absolute;inset:0}
+.sky-a{background:linear-gradient(#b6c6ea 0%,#d6cdea 22%,#f0cfdc 34%,#fbddc7 43%,#fde8cd 100%)}
+.sky-b{background:linear-gradient(#9db9e2 0%,#cdc7e6 20%,#f8cfb9 34%,#ffd49a 43%,#ffe2a8 100%);opacity:0;will-change:opacity}
+.move{will-change:transform}
+.zoom{transform-origin:200px 345px;will-change:transform}
+.warm{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+  background:linear-gradient(to top,rgba(255,176,104,.36),rgba(255,160,150,.12) 55%,rgba(255,160,150,0));will-change:opacity}
+.grain{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;mix-blend-mode:multiply;opacity:.5}
+
+/* ---------- Text chapters ---------- */
+.overlay{position:absolute;inset:0;z-index:4;pointer-events:none}
+.chap{position:absolute;left:0;right:0;opacity:0;visibility:hidden;color:var(--sky-ink);will-change:opacity,transform}
+.chap.on{pointer-events:auto}
+.pos-sky{top:calc(env(safe-area-inset-top,0px) + 4.5%);padding:0 9cqw;text-align:center}
+.pos-road{bottom:6.5%;display:flex;justify-content:center}
+.pos-sign{left:auto;right:3.5cqw;top:49%;width:35cqw}
+.pos-bottom{left:6cqw;right:6cqw;bottom:calc(env(safe-area-inset-bottom,0px) + 5%)}
+
+.cloud{position:relative;isolation:isolate;text-shadow:0 0 14px rgba(255,255,255,.85)}
+.cloud::before{
+  content:"";position:absolute;inset:-26px -30px -30px;z-index:-1;pointer-events:none;filter:blur(6px);
+  background:
+    radial-gradient(42% 58% at 20% 56%,rgba(255,255,255,.86),rgba(255,255,255,0) 100%),
+    radial-gradient(40% 64% at 50% 38%,rgba(255,255,255,.92),rgba(255,255,255,0) 100%),
+    radial-gradient(42% 58% at 80% 58%,rgba(255,255,255,.86),rgba(255,255,255,0) 100%),
+    radial-gradient(60% 40% at 50% 80%,rgba(255,238,244,.8),rgba(255,255,255,0) 100%);
+}
+.script{font-family:"Pinyon Script","Snell Roundhand","Brush Script MT",cursive;font-weight:400;color:var(--sky-plum);margin:0}
+.mono{font-size:4.4rem;font-size:clamp(3.6rem,19cqw,6rem);line-height:1}
+.names{margin:.15em 0 0;font-weight:700;font-size:1.45rem;font-size:clamp(1.3rem,6.4cqw,1.9rem);letter-spacing:.05em}
+.date{margin:.2em 0 .55em;font-style:italic;font-weight:600;font-size:1.2rem;font-size:clamp(1.05rem,5cqw,1.35rem)}
+.note{margin:0 auto;max-width:30ch;font-weight:600;font-size:1.05rem;font-size:clamp(1rem,4.3cqw,1.2rem);line-height:1.35}
+.verse{margin:0 auto;max-width:25ch;font-style:italic;font-weight:600;font-size:1.3rem;font-size:clamp(1.2rem,5.6cqw,1.55rem);line-height:1.3}
+.verse-lead{margin:0 0 .25em;font-size:2rem;font-size:clamp(2rem,9.5cqw,2.8rem)}
+.fam{display:grid;grid-template-columns:1fr 1fr;gap:6cqw;text-align:center}
+.fam h2{font-size:1.7rem;font-size:clamp(1.6rem,8cqw,2.3rem);line-height:1.05}
+.fam ul{list-style:none;margin:.2em 0 0;padding:0;font-weight:600;font-size:1.02rem;font-size:clamp(1rem,4.4cqw,1.2rem);line-height:1.35}
+.sky-title{font-size:2.6rem;font-size:clamp(2.4rem,12cqw,3.6rem);line-height:1}
+.sky-when{margin:.15em 0 0;font-style:italic;font-weight:600;font-size:1.15rem;font-size:clamp(1.1rem,5cqw,1.4rem)}
+.sky-extra{margin:.15em 0 0;font-weight:600;font-size:1rem;font-size:clamp(.95rem,4cqw,1.15rem)}
+
+.road-inner{
+  width:82cqw;text-align:center;color:#3a3350;padding:.7em 1em .75em;
+  background:rgba(255,251,247,.9);border:1px solid rgba(184,145,63,.6);border-radius:12px 16px 11px 17px;
+  box-shadow:0 8px 22px rgba(58,40,72,.3);transform:rotate(-.5deg);
+}
+.road-inner .script{color:#5b3f6e;font-size:2rem;font-size:clamp(1.9rem,9cqw,2.7rem);line-height:1.05}
+.road-inner p{margin:.2em 0 0;font-weight:600;font-size:1.05rem;font-size:clamp(1rem,4.4cqw,1.25rem);line-height:1.25}
+.road-inner p.script{margin:0}
+
+.sign-board{
+  position:relative;display:block;text-align:center;text-decoration:none;color:#43302a;
+  background:linear-gradient(#ecd5b4,#dcbd94);border:2px solid #9b7a63;border-radius:6px 9px 7px 10px;
+  padding:.55em .6em .6em;box-shadow:0 5px 14px rgba(58,40,72,.25);transform:rotate(1.2deg);
+}
+.sign-board::after{content:"";position:absolute;left:50%;top:100%;width:7px;height:52px;margin-left:-3px;background:linear-gradient(#8f6f5e,#6f5448);border-radius:0 0 2px 2px}
+.sign-board .sv{display:block;font-weight:700;font-size:.95rem;font-size:clamp(.9rem,4cqw,1.1rem);line-height:1.15}
+.sign-board .go{display:inline-flex;align-items:center;gap:.3em;margin-top:.35em;padding:.2em .6em;border-radius:99px;background:#5b3f6e;color:#fff;font-weight:700;font-size:.9rem;font-size:clamp(.85rem,3.6cqw,1rem)}
+.sign-board:hover .go{background:#7a5391}
+
+.paper-note{
+  text-align:center;padding:1.1em 1.2em 1em;color:var(--sky-ink);
+  background:rgba(255,251,247,.9);border:1px solid rgba(184,145,63,.6);border-radius:14px 18px 12px 20px;
+  box-shadow:0 10px 30px rgba(58,40,72,.28);transform:rotate(-.7deg);
+}
+.paper-note .script{font-size:2.6rem;font-size:clamp(2.4rem,12cqw,3.4rem);line-height:1}
+.paper-note p{margin:.25em 0 0;font-weight:600;font-size:1.05rem;font-size:clamp(1rem,4.3cqw,1.2rem)}
+.paper-note .small{font-style:italic;color:#6a5f7e;font-size:.95rem}
+
+.hint{
+  position:absolute;left:0;right:0;z-index:4;bottom:calc(env(safe-area-inset-bottom,0px) + 2.2%);
+  text-align:center;font-style:italic;font-weight:700;color:#2b2540;pointer-events:none;
+  text-shadow:0 0 10px rgba(255,255,255,.7);
+}
+.chev{display:block;width:10px;height:10px;margin:6px auto 0;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{translate:0 5px}}
+#petals{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+
+/* ---------- Splash ---------- */
+.splash{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--paper);transition:opacity .9s ease}
+.splash.done{opacity:0;pointer-events:none}
+.splash .script{font-size:5.5rem;color:var(--plum);animation:breathe 2.2s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55}}
+
+/* ---------- Gallery ---------- */
+.gallery{width:min(100%,560px);margin:0 auto;padding:96px 6vw 110px;background:linear-gradient(#88ac76 0,var(--paper) 260px)}
+.g-title{font-size:3.6rem;font-size:clamp(3.2rem,15vw,4.6rem);line-height:1;text-align:center;color:var(--plum)}
+.g-sub{text-align:center;margin:.6em auto 0;max-width:30ch;font-style:italic;font-weight:600;color:var(--ink-soft);font-size:1.15rem}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:2.4rem;align-items:start}
+.photo{
+  display:block;width:100%;margin:0;padding:8px 8px 24px;border:0;cursor:default;text-align:center;
+  background:#fffdfa;box-shadow:0 8px 22px rgba(70,50,90,.18);transform:rotate(var(--r,0deg));color:#6a5f7e;
+}
+.photo:nth-child(odd){--r:-1.2deg}
+.photo:nth-child(even){--r:1deg;margin-top:30px}
+.photo.has-img{cursor:zoom-in}
+.photo img{display:block;width:100%;aspect-ratio:var(--ar);object-fit:cover}
+.ph{aspect-ratio:var(--ar);display:grid;place-items:center;font-style:italic;font-weight:600;
+  background:radial-gradient(60% 50% at 30% 30%,rgba(246,191,203,.7),transparent),radial-gradient(60% 55% at 75% 70%,rgba(201,196,238,.75),transparent),#f3e6ec}
+.closing{text-align:center;margin-top:4rem}
+.with-love{margin:0;font-style:italic;font-weight:600;color:var(--ink-soft);font-size:1.2rem}
+.g-names{margin:.1em 0 .6em;font-size:3rem;line-height:1.1}
+.replay{margin-top:.8rem;padding:.55em 1.2em;border-radius:99px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-weight:700;color:var(--ink)}
+.replay:hover{border-color:var(--plum);color:var(--plum)}
+dialog{border:0;background:transparent;padding:0;max-width:94vw;max-height:92vh}
+dialog::backdrop{background:rgba(20,14,30,.82)}
+dialog img{display:block;max-width:94vw;max-height:88vh;border:8px solid #fff;cursor:zoom-out}
+
+@media (prefers-reduced-motion: reduce){
+  .chev,.splash .script{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Shared watercolor filters -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Paint: wobbly edges, blotchy pigment density, darker pooled rim -->
+    <filter id="wc" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="7" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.014 0.022" numOctaves="3" seed="11" result="blot"/>
+      <feColorMatrix in="blot" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 .6" result="density"/>
+      <feComposite in="rough" in2="density" operator="in" result="washed"/>
+      <feMorphology in="rough" operator="erode" radius="1.1" result="inner"/>
+      <feComposite in="rough" in2="inner" operator="out" result="rim"/>
+      <feColorMatrix in="rim" type="matrix" values=".72 0 0 0 0  0 .72 0 0 0  0 0 .78 0 0  0 0 0 .5 0" result="rimDark"/>
+      <feMerge><feMergeNode in="washed"/><feMergeNode in="rimDark"/></feMerge>
+    </filter>
+    <!-- Soft wash: clouds and sky blooms -->
+    <filter id="wcSoft" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="9" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="16" xChannelSelector="R" yChannelSelector="G" result="r"/>
+      <feGaussianBlur in="r" stdDeviation="1.4"/>
+    </filter>
+    <filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="5"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .36  0 0 0 0 .29  0 0 0 0 .33  0 0 0 .9 -.3"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="splash" id="splash" aria-hidden="true"><div class="script">D &amp; E</div></div>
+
+<main class="journey" id="journey">
+  <div class="stage" id="stage">
+    <div class="frame" id="frame">
+
+      <div class="scene" id="scene">
+        <div class="sky-a"></div>
+        <div class="sky-b" id="skyB"></div>
+
+        <!-- sun glow -->
+        <svg class="layer move" id="sun" viewBox="0 0 240 240" style="left:165px;top:200px;width:240px;height:240px" aria-hidden="true" focusable="false">
+          <defs><radialGradient id="gSun"><stop offset="0" stop-color="#fff4d2" stop-opacity=".95"/><stop offset=".35" stop-color="#ffe2b4" stop-opacity=".6"/><stop offset="1" stop-color="#ffd6b0" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="120" cy="120" r="115" fill="url(#gSun)"/>
+          <circle cx="120" cy="120" r="21" fill="#fff6dc" opacity=".95"/>
+        </svg>
+
+        <!-- watercolor blooms in the sky -->
+        <svg class="layer" viewBox="0 0 400 800" aria-hidden="true" focusable="false">
+          <g filter="url(#wcSoft)">
+            <ellipse cx="70" cy="110" rx="160" ry="58" fill="#f6c3d0" opacity=".5"/>
+            <ellipse cx="330" cy="70" rx="170" ry="52" fill="#c9c4ee" opacity=".55"/>
+            <ellipse cx="210" cy="215" rx="230" ry="46" fill="#ffe0b8" opacity=".55"/>
+            <ellipse cx="40" cy="270" rx="120" ry="30" fill="#f7d3c6" opacity=".5"/>
+            <ellipse cx="360" cy="190" rx="120" ry="40" fill="#f6c3d0" opacity=".4"/>
+          </g>
+        </svg>
+
+        <!-- clouds + birds (back) -->
+        <svg class="layer move" id="cloudsBack" viewBox="0 0 400 800" aria-hidden="true" focusable="false">
+          <defs>
+            <g id="cl">
+              <circle cx="0" cy="0" r="22" fill="#fff" opacity=".92"/>
+              <circle cx="24" cy="-9" r="27" fill="#fff" opacity=".95"/>
+              <circle cx="54" cy="-1" r="22" fill="#fff" opacity=".92"/>
+              <circle cx="30" cy="9" r="20" fill="#fff" opacity=".9"/>
+              <circle cx="-16" cy="8" r="15" fill="#fff" opacity=".9"/>
+              <ellipse cx="26" cy="17" rx="54" ry="9" fill="#f4cfd9" opacity=".6"/>
+            </g>
+          </defs>
+          <g filter="url(#wcSoft)">
+            <use href="#cl" transform="translate(-20 62) scale(1.3)"/>
+            <use href="#cl" transform="translate(250 140) scale(1.5)"/>
+            <use href="#cl" transform="translate(110 232) scale(1)"/>
+          </g>
+          <g fill="none" stroke="#6b5f7a" stroke-width="1.3" stroke-linecap="round" opacity=".7">
+            <path d="M285 96 q4 -5 8 0 q4 -5 8 0"/>
+            <path d="M306 112 q3 -4 6 0 q3 -4 6 0"/>
+            <path d="M92 168 q3 -4 6 0 q3 -4 6 0"/>
+          </g>
+        </svg>
+
+        <!-- far mountains -->
+        <svg class="layer" id="far" viewBox="0 0 400 800" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="gFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b1acd6"/><stop offset="1" stop-color="#e5dbef"/></linearGradient>
+            <linearGradient id="gFar2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8da1cb"/><stop offset="1" stop-color="#d3d8ee"/></linearGradient>
+          </defs>
+          <g filter="url(#wc)">
+            <path d="M-40 350 L-40 300 L10 270 L60 296 L110 238 L160 290 L215 262 L262 296 L318 226 L372 284 L440 258 L440 350 Z" fill="url(#gFar)"/>
+            <path d="M318 226 L300 252 L312 246 L322 258 L330 246 L342 254 Z" fill="#fbf2f6" opacity=".85"/>
+            <path d="M110 238 L94 262 L104 257 L112 267 L120 256 L130 262 Z" fill="#fbf2f6" opacity=".85"/>
+            <path d="M-40 350 L-40 318 L20 296 L80 322 L140 300 L200 330 L270 300 L340 324 L400 298 L440 318 L440 350 Z" fill="url(#gFar2)"/>
+          </g>
+        </svg>
+
+        <!-- clouds (front, low near peaks) -->
+        <svg class="layer move" id="cloudsFront" viewBox="0 0 400 800" aria-hidden="true" focusable="false">
+          <g filter="url(#wcSoft)" opacity=".92">
+            <use href="#cl" transform="translate(300 262) scale(.9)"/>
+            <use href="#cl" transform="translate(-30 286) scale(1.1)"/>
+          </g>
+        </svg>
+
+        <!-- main mountain behind the church -->
+        <svg class="layer" id="main" viewBox="0 0 400 800" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="gMain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a92bb"/><stop offset=".6" stop-color="#9fb0d4"/><stop offset="1" stop-color="#c4cbe6"/></linearGradient></defs>
+          <g filter="url(#wc)">
+            <path d="M10 350 C70 332 105 290 140 262 C165 244 185 220 200 212 C220 222 238 242 262 262 C295 290 330 332 390 350 Z" fill="url(#gMain)"/>
+            <path d="M200 212 L262 262 C295 290 330 332 390 350 L250 350 C240 300 222 250 200 212 Z" fill="#5f78a3" opacity=".42"/>
+            <path d="M200 212 C188 226 180 232 172 246 L184 240 L192 252 L200 238 L210 254 L218 242 L230 250 C222 236 212 224 200 212 Z" fill="#fbf3f6"/>
+            <path d="M150 270 C165 290 170 320 168 346 M236 268 C226 292 224 320 228 346" stroke="#6a82ad" stroke-width="2" fill="none" opacity=".4"/>
+          </g>
+        </svg>
+
+        <!-- rolling hills + distant cypresses -->
+        <svg class="layer" id="hills" viewBox="0 0 400 800" aria-hidden="true" focusable="false">
+          <g filter="url(#wc)">
+            <path d="M-30 350 C20 318 70 312 130 330 C160 338 175 344 192 350 Z" fill="#a9c796"/>
+            <path d="M430 350 C380 316 330 310 270 330 C240 338 225 344 208 350 Z" fill="#9dbf8d"/>
+            <path d="M-30 350 C10 332 40 328 80 338 C110 344 130 348 150 350 Z" fill="#8fb384"/>
+            <path d="M430 350 C390 330 360 328 320 338 C290 344 270 348 250 350 Z" fill="#8fb384"/>
+            <g id="hillTrees"></g>
+          </g>
+        </svg>
+
+        <!-- ground -->
+        <svg class="layer" id="ground" viewBox="0 0 400 800" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="gGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3b7"/><stop offset=".3" stop-color="#b5d19e"/><stop offset="1" stop-color="#86ab74"/></linearGradient>
+            <linearGradient id="gHaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3ee" stop-opacity="0"/><stop offset=".5" stop-color="#fff3ee" stop-opacity=".55"/><stop offset="1" stop-color="#fff3ee" stop-opacity="0"/></linearGradient>
+          </defs>
+          <g filter="url(#wc)">
+            <rect x="-30" y="344" width="460" height="480" fill="url(#gGround)"/>
+            <ellipse cx="60" cy="420" rx="90" ry="26" fill="#a5c98f" opacity=".5"/>
+            <ellipse cx="340" cy="470" rx="100" ry="34" fill="#c3dd9c" opacity=".55"/>
+            <ellipse cx="40" cy="600" rx="120" ry="50" fill="#7fa56c" opacity=".45"/>
+            <ellipse cx="360" cy="640" rx="110" ry="60" fill="#93b87d" opacity=".5"/>
+            <ellipse cx="300" cy="540" rx="60" ry="18" fill="#e5e6a3" opacity=".55"/>
+            <ellipse cx="90" cy="520" rx="70" ry="16" fill="#e8e9ae" opacity=".5"/>
+            <ellipse cx="200" cy="790" rx="260" ry="40" fill="#76a064" opacity=".4"/>
+            <g id="flowers"></g>
+          </g>
+          <rect x="0" y="326" width="400" height="48" fill="url(#gHaze)"/>
+        </svg>
+
+        <!-- church on its hill (draws at full size; scaled down at the start) -->
+        <svg class="layer zoom" id="church" viewBox="0 0 400 800" aria-hidden="true" focusable="false">
+          <g transform="translate(200 345)">
+            <g filter="url(#wc)">
+              <ellipse cx="0" cy="8" rx="128" ry="26" fill="#b9d3a2"/>
+              <ellipse cx="6" cy="14" rx="92" ry="14" fill="#a3c48d"/>
+              <rect x="-80" y="-38" width="44" height="38" fill="#f1e7e1"/>
+              <polygon points="-88,-38 -58,-60 -28,-38" fill="#c98a95"/>
+              <rect x="36" y="-38" width="44" height="38" fill="#e9dedc"/>
+              <polygon points="28,-38 58,-60 88,-38" fill="#bf8190"/>
+              <rect x="-42" y="-66" width="84" height="66" fill="#f8f0ea"/>
+              <rect x="22" y="-66" width="20" height="66" fill="#e8dcd8" opacity=".7"/>
+              <polygon points="-52,-64 0,-100 52,-64" fill="#c98a95"/>
+              <polygon points="0,-100 52,-64 40,-64 0,-92" fill="#b3727f" opacity=".7"/>
+              <rect x="-15" y="-130" width="30" height="40" fill="#f8f0ea"/>
+              <rect x="5" y="-130" width="10" height="40" fill="#e8dcd8" opacity=".7"/>
+              <path d="M-6 -122 v16 h12 v-16 a6 6 0 0 0 -12 0z" fill="#5b4a63"/>
+              <polygon points="-21,-130 0,-178 21,-130" fill="#b97a8c"/>
+              <rect x="-1.3" y="-197" width="2.6" height="22" fill="#c9a24f"/>
+              <rect x="-6" y="-191" width="12" height="2.6" fill="#c9a24f"/>
+              <circle cx="0" cy="-76" r="9.5" fill="#e6b4c6" stroke="#c9a24f" stroke-width="1.6"/>
+              <path d="M0 -85 V-67 M-9 -76 H9" stroke="#c9a24f" stroke-width="1.2" fill="none"/>
+              <path d="M-33 -12 v-20 a5 5 0 0 1 10 0 v20z" fill="#9fb7d8"/>
+              <path d="M23 -12 v-20 a5 5 0 0 1 10 0 v20z" fill="#9fb7d8"/>
+              <path d="M-66 -6 v-18 a4 4 0 0 1 8 0 v18z" fill="#9fb7d8"/>
+              <path d="M58 -6 v-18 a4 4 0 0 1 8 0 v18z" fill="#9fb7d8"/>
+              <path d="M-11 0 V-26 a11 11 0 0 1 22 0 V0z" fill="#7a5a6a" stroke="#c9a24f" stroke-width="1.4"/>
+              <rect x="-22" y="-3" width="44" height="3" fill="#efe5df"/>
+              <rect x="-27" y="0" width="54" height="4" fill="#e2d5ce"/>
+            </g>
+          </g>
+        </svg>
+
+        <!-- warm light in the church (fades in near arrival) -->
+        <svg class="layer zoom" id="glow" viewBox="0 0 400 800" aria-hidden="true" focusable="false" style="opacity:0">
+          <defs><radialGradient id="gHalo"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>
+          <g transform="translate(200 345)">
+            <circle cx="0" cy="-16" r="74" fill="url(#gHalo)"/>
+            <path d="M-9 0 V-25 a9 9 0 0 1 18 0 V0z" fill="#ffd98a"/>
+            <g fill="#ffe3a6">
+              <path d="M-33 -12 v-20 a5 5 0 0 1 10 0 v20z"/><path d="M23 -12 v-20 a5 5 0 0 1 10 0 v20z"/>
+              <path d="M-66 -6 v-18 a4 4 0 0 1 8 0 v18z"/><path d="M58 -6 v-18 a4 4 0 0 1 8 0 v18z"/>
+            </g>
+            <circle cx="0" cy="-76" r="7" fill="#ffd1b0" opacity=".85"/>
+          </g>
+        </svg>
+
+        <!-- road -->
+        <svg class="layer" id="road" viewBox="0 0 400 800" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="gRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3b5c4"/><stop offset=".25" stop-color="#9d8fa3"/><stop offset="1" stop-color="#76687f"/></linearGradient></defs>
+          <g filter="url(#wc)">
+            <path d="M186 345 L214 345 L396 805 L4 805 Z" fill="#d4c3a2" opacity=".9"/>
+            <path d="M192 345 L208 345 L378 805 L22 805 Z" fill="url(#gRoad)"/>
+            <ellipse cx="200" cy="560" rx="46" ry="70" fill="#a99bb0" opacity=".3"/>
+            <ellipse cx="190" cy="720" rx="70" ry="60" fill="#85778f" opacity=".3"/>
+            <path d="M192 345 L22 805 M208 345 L378 805" stroke="#5e5069" stroke-width="1.6" fill="none" opacity=".4"/>
+          </g>
+        </svg>
+
+        <!-- everything that moves each frame: dashes, roadside trees, car -->
+        <svg class="layer move" id="action" viewBox="0 0 400 800" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="gGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9e7f3"/><stop offset="1" stop-color="#b9cde4"/></linearGradient>
+          </defs>
+          <g id="dashes" fill="#fff7ea"></g>
+          <g id="tr0"></g><g id="tr1"></g><g id="tr2"></g><g id="tr3"></g>
+          <g id="car">
+            <ellipse cx="0" cy="3" rx="68" ry="7" fill="#3b2f52" opacity=".28"/>
+            <rect x="-58" y="-22" width="17" height="22" rx="5" fill="#3a3347"/>
+            <rect x="41" y="-22" width="17" height="22" rx="5" fill="#3a3347"/>
+            <path d="M-64 -20 Q-66 -52 -52 -54 L52 -54 Q66 -52 64 -20 Q64 -12 56 -12 L-56 -12 Q-64 -12 -64 -20Z" fill="#fbf6f0" stroke="#cbbdc9" stroke-width="1.6"/>
+            <path d="M-48 -52 L-38 -90 Q-36 -96 -28 -96 L28 -96 Q36 -96 38 -90 L48 -52 Z" fill="#f7f0ea" stroke="#cbbdc9" stroke-width="1.6"/>
+            <path d="M-39 -56 L-31 -86 Q-30 -89 -26 -89 L26 -89 Q30 -89 31 -86 L39 -56 Z" fill="url(#gGlass)"/>
+            <!-- groom -->
+            <path d="M-32 -56 Q-30 -70 -16 -70 Q-3 -70 -2 -56 Z" fill="#3d4670"/>
+            <circle cx="-16" cy="-76" r="8" fill="#efc7a6"/>
+            <path d="M-24 -77 Q-24 -88 -16 -88 Q-8 -88 -8 -77 Q-12 -83 -24 -77Z" fill="#3a2c36"/>
+            <!-- bride -->
+            <path d="M2 -56 Q4 -70 18 -70 Q30 -70 31 -56 Z" fill="#fffaf4"/>
+            <circle cx="16" cy="-76" r="8" fill="#f0c9ab"/>
+            <path d="M8 -77 Q8 -88 16 -88 Q24 -88 24 -77 Q20 -83 8 -77Z" fill="#6b4a3e"/>
+            <path d="M5 -57 Q2 -80 15 -91 Q29 -80 32 -57 Z" fill="#fff" opacity=".6"/>
+            <circle cx="22" cy="-59" r="4.5" fill="#f2a7bb"/>
+            <path d="M-30 -58 L-24 -82 L-18 -82 L-24 -58Z" fill="#fff" opacity=".3"/>
+            <!-- plate, lights, bumper -->
+            <rect x="-18" y="-37" width="36" height="14" rx="3" fill="#fffdf4" stroke="#b9a7a4"/>
+            <text x="0" y="-26.5" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="10" font-weight="700" fill="#b0476a">D ♥ E</text>
+            <rect x="-60" y="-45" width="13" height="9" rx="3" fill="#e57a90"/>
+            <rect x="47" y="-45" width="13" height="9" rx="3" fill="#e57a90"/>
+            <rect x="-60" y="-16" width="120" height="5" rx="2.5" fill="#d9d2e0"/>
+            <!-- roof flowers -->
+            <circle cx="-11" cy="-98" r="5" fill="#f2a7bb"/><circle cx="0" cy="-101" r="6.2" fill="#fbd0dc"/><circle cx="11" cy="-98" r="5" fill="#f2a7bb"/>
+            <path d="M-20 -97 q5 -7 10 -1 M10 -98 q5 -6 10 1" stroke="#7fa56c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <!-- tin cans -->
+            <path d="M-34 -12 L-38 8 M30 -12 L36 10" stroke="#8a7d93" stroke-width="1.2" fill="none"/>
+            <rect x="-43" y="7" width="9" height="11" rx="2" fill="#d6dce6" stroke="#9aa3b4" stroke-width="1"/>
+            <rect x="32" y="9" width="9" height="11" rx="2" fill="#d6dce6" stroke="#9aa3b4" stroke-width="1"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="warm" id="warm"></div>
+      <svg class="grain" aria-hidden="true" focusable="false"><rect width="100%" height="100%" filter="url(#paper)"/></svg>
+
+      <div class="overlay" id="overlay"></div>
+      <canvas id="petals" aria-hidden="true"></canvas>
+      <div class="hint" id="hint" aria-hidden="true">Scroll to begin the drive<i class="chev"></i></div>
+    </div>
+  </div>
+</main>
+
+<section class="gallery" id="gallery" aria-labelledby="gTitle">
+  <h2 class="script g-title" id="gTitle">Our story</h2>
+  <p class="g-sub">A few moments from the road that led us here.</p>
+  <div class="photos" id="photos"></div>
+  <div class="closing">
+    <p class="with-love">With love,</p>
+    <p class="script g-names" id="gNames"></p>
+    <button class="replay" id="replay" type="button">Replay the drive</button>
+  </div>
+</section>
+
+<dialog id="lightbox" aria-label="Photo"><img alt=""></dialog>
+
+<script>
+(() => {
+'use strict';
+
+/* ================================================================
+   CONTENT — edit everything you want to change right here.
+   (This is the equivalent of content.ts in the Lovable build.)
+   ================================================================ */
+const CONTENT = {
+  monogram: 'D & E',
+  groom: 'Dennis',
+  bride: 'Emy',
+  weddingDate: '[DD Month YYYY]',
+  welcomeNote: '[Welcome note: we’re delighted to invite you to celebrate with us.]',
+  invitationLead: 'You’re invited',
+  invitationNote: '[Invitation note: a short message, verse or quote goes here]',
+  families: {
+    groom: { title: 'Dennis’s family', members: ['[Father’s name]', '[Mother’s name]', '[Siblings]'] },
+    bride: { title: 'Emy’s family',    members: ['[Father’s name]', '[Mother’s name]', '[Siblings]'] }
+  },
+  engagement: {
+    date: '[Date]', time: '[Time]',
+    venue: '[Engagement venue]', address: '[Street address, city]',
+    mapUrl: 'https://maps.google.com/?q=Engagement+venue'
+  },
+  wedding: {
+    date: '[Date]', time: '[Time]',
+    venue: '[Church name]', address: '[Street address, city]',
+    reception: '[Reception venue and time]', dressCode: '[Dress code, optional]',
+    mapUrl: 'https://maps.google.com/?q=Church'
+  },
+  rsvp: { text: '[Name and phone number]', by: '[RSVP by date]' },
+  gallery: [   // add image URLs in src to replace the placeholders
+    { src: '', alt: 'Dennis and Emy, photo 1', ratio: '3 / 4' },
+    { src: '', alt: 'Dennis and Emy, photo 2', ratio: '1 / 1' },
+    { src: '', alt: 'Dennis and Emy, photo 3', ratio: '4 / 5' },
+    { src: '', alt: 'Dennis and Emy, photo 4', ratio: '3 / 4' }
+  ]
+};
+
+/* ---------------- helpers ---------------- */
+const $ = (s, r = document) => r.querySelector(s);
+const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const n = v => Math.round(v * 10) / 10;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const safeUrl = u => /^https?:\/\//i.test(u) ? u : '#';
+function rng(seed) {
+  return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+const NS = 'http://www.w3.org/2000/svg';
+const VPY = 345;   // vanishing point (church base) in scene units
+
+/* ---------------- scene scaling ("cover" fit) ---------------- */
+const frame = $('#frame'), scene = $('#scene'), stage = $('#stage'), journey = $('#journey');
+function fit() {
+  const W = frame.clientWidth, H = frame.clientHeight;
+  const S = Math.max(W / 400, H / 800);
+  scene.style.transform = `translate(${n((W - 400 * S) / 2)}px,${n((H - 800 * S) / 2)}px) scale(${S})`;
+}
+
+/* ---------------- painted trees (roadside rows) ---------------- */
+const PAL = [
+  { base: '#8fb28a', hi: '#bcd9a8', sh: '#5f8a6b' },   // sage
+  { base: '#ecb4c3', hi: '#fadde4', sh: '#c98aa0' },   // blossom
+  { base: '#6f9a7c', hi: '#a2c9a4', sh: '#4d7761' }    // deep green
+];
+function tree(x, y, h, k, edge) {
+  if (k === 3) {   // cypress
+    return `<rect x="${n(x - h * .014)}" y="${n(y - h * .06)}" width="${n(h * .028)}" height="${n(h * .06)}" fill="#6d5565"/>`
+      + `<ellipse cx="${n(x)}" cy="${n(y - h * .48)}" rx="${n(h * .09)}" ry="${n(h * .42)}" fill="#5d8768"${edge ? ' stroke="#3f6a4f" stroke-opacity=".35" stroke-width="1.6"' : ''}/>`
+      + `<ellipse cx="${n(x - h * .025)}" cy="${n(y - h * .54)}" rx="${n(h * .04)}" ry="${n(h * .3)}" fill="#8db398" opacity=".55"/>`;
+  }
+  const c = PAL[k], r = h * .26;
+  const es = edge ? ` stroke="${c.sh}" stroke-opacity=".3" stroke-width="1.6"` : '';
+  return `<rect x="${n(x - h * .028)}" y="${n(y - h * .42)}" width="${n(h * .056)}" height="${n(h * .42)}" rx="${n(h * .02)}" fill="#7a5e6c"/>`
+    + `<circle cx="${n(x)}" cy="${n(y - h * .62)}" r="${n(r)}" fill="${c.base}"${es}/>`
+    + `<circle cx="${n(x - h * .17)}" cy="${n(y - h * .5)}" r="${n(r * .74)}" fill="${c.base}"${es}/>`
+    + `<circle cx="${n(x + h * .18)}" cy="${n(y - h * .52)}" r="${n(r * .76)}" fill="${c.base}"${es}/>`
+    + `<circle cx="${n(x + h * .02)}" cy="${n(y - h * .84)}" r="${n(r * .68)}" fill="${c.base}"${es}/>`
+    + `<circle cx="${n(x + h * .1)}" cy="${n(y - h * .5)}" r="${n(r * .7)}" fill="${c.sh}" opacity=".35"/>`
+    + `<circle cx="${n(x - h * .08)}" cy="${n(y - h * .72)}" r="${n(r * .6)}" fill="${c.hi}" opacity=".7"/>`;
+}
+// Rows of trees standing at one depth. [lateral offset, height, kind] measured at depth z = 1.
+const ROWS = [
+  [[-330, 380, 0], [-560, 430, 1], [-820, 360, 2], [340, 400, 2], [600, 380, 0], [880, 420, 1]],
+  [[-380, 330, 1], [-640, 400, 2], [360, 360, 0], [700, 410, 1]],
+  [[-300, 440, 3], [-520, 380, 0], [320, 450, 3], [560, 400, 2], [860, 380, 0]],
+  [[-350, 360, 2], [-700, 420, 0], [380, 390, 1], [640, 360, 2]],
+  [[-320, 420, 1], [-600, 380, 3], [350, 380, 0], [620, 440, 3], [-900, 400, 2]]
+];
+const Z0 = 0.75, ZMAX = 20, TL = 4, TC = 2.2;   // layer drawn at depth Z0, rows travel from ZMAX to Z0
+const rowMarkup = row => row.map(([X, h, k]) => [X, h, k]).sort((a, b) => Math.abs(b[0]) - Math.abs(a[0]))
+  .map(([X, h, k]) => tree(200 + X / Z0, VPY + 455 / Z0, h / Z0, k, true)).join('');
+
+/* ---------------- static painted details ---------------- */
+(function paintStatics() {
+  // cypresses on the far hills
+  let r = rng(7), s = '';
+  for (let i = 0; i < 22; i++) {
+    const left = i % 2 === 0, x = left ? 6 + r() * 170 : 224 + r() * 170;
+    s += tree(x, 336 + r() * 9, 20 + r() * 20, r() < .5 ? 3 : (r() < .5 ? 0 : 2), false);
+  }
+  $('#hillTrees').innerHTML = s;
+  // wildflowers beside the road
+  r = rng(21); s = '';
+  const fc = ['#f6b6c8', '#ffffff', '#fbe08a', '#d9b8ee'];
+  for (let i = 0; i < 110; i++) {
+    const y = 362 + Math.pow(r(), 1.5) * 430, hwS = 14 + 182 * (y - 345) / 460;
+    const off = hwS + 8 + r() * 200, x = r() < .5 ? 200 - off : 200 + off;
+    s += `<circle cx="${n(x)}" cy="${n(y)}" r="${n(.7 + (y - 345) / 460 * 3.4)}" fill="${fc[(r() * fc.length) | 0]}" opacity=".9"/>`;
+  }
+  $('#flowers').innerHTML = s;
+})();
+
+/* ---------------- road dashes ---------------- */
+const dashG = $('#dashes'), dashes = [];
+const DN = 12;
+for (let i = 0; i < DN; i++) { const p = document.createElementNS(NS, 'polygon'); dashG.appendChild(p); dashes.push(p); }
+function updateDashes(p) {
+  const Zmin = 0.6, Zf = 26, L = 0.55;
+  for (let i = 0; i < DN; i++) {
+    const ph = (((i / DN - p * 1.667) % 1) + 1) % 1;
+    const z = Zmin + (Zf - Zmin) * ph, z2 = z + L;
+    const y1 = VPY + 455 / z, y2 = VPY + 455 / z2, w1 = 3.8 / z, w2 = 3.8 / z2;
+    dashes[i].setAttribute('points', `${n(200 - w1)},${n(y1)} ${n(200 + w1)},${n(y1)} ${n(200 + w2)},${n(y2)} ${n(200 - w2)},${n(y2)}`);
+    dashes[i].setAttribute('opacity', (clamp((Zf - z) / 8) * .95).toFixed(2));
+  }
+}
+
+/* ---------------- text chapters ---------------- */
+const C = CONTENT, overlay = $('#overlay'), chaps = [];
+const h = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const kids = (parent, list) => { list.forEach(k => parent.append(k)); return parent; };
+function chapter(pos, a, b, content) {
+  const d = h('div', 'chap ' + pos); d.append(content); overlay.append(d); chaps.push({ el: d, a, b }); return d;
+}
+const cloud = list => kids(h('div', 'cloud'), list);
+const roadText = list => { const w = h('div', 'road-inner'); return kids(w, list); };
+const pin = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="currentColor"/></svg>';
+function sign(venue, url) {
+  const a = h('a', 'sign-board'); a.href = safeUrl(url); a.target = '_blank'; a.rel = 'noopener';
+  const go = h('span', 'go'); go.innerHTML = pin + ' View on map';
+  return kids(a, [h('span', 'sv', venue), go]);
+}
+
+// 1 — Welcome (sky)
+{
+  const t = h('h1', 'script mono', C.monogram);
+  chapter('pos-sky', -1, .13, cloud([t, h('p', 'names', `${C.groom} & ${C.bride}`), h('p', 'date', C.weddingDate), h('p', 'note', C.welcomeNote)]));
+}
+// 2 — Invitation note (sky)
+chapter('pos-sky', .16, .27, cloud([h('p', 'script verse-lead', C.invitationLead), h('p', 'verse', C.invitationNote)]));
+// 3 — Families (sky)
+{
+  const col = f => { const d = h('div'); d.append(h('h2', 'script', f.title)); const ul = h('ul'); f.members.forEach(m => ul.append(h('li', '', m))); d.append(ul); return d; };
+  chapter('pos-sky', .29, .41, cloud([kids(h('div', 'fam'), [col(C.families.groom), col(C.families.bride)])]));
+}
+// 4 — Engagement (sky + road + sign)
+{
+  const E = C.engagement;
+  chapter('pos-sky', .44, .61, cloud([h('h2', 'script sky-title', 'Engagement'), h('p', 'sky-when', `${E.date}, at ${E.time}`)]));
+  chapter('pos-road', .44, .61, roadText([h('p', 'script', E.venue), h('p', '', E.address)]));
+  chapter('pos-sign', .44, .61, sign(E.venue, E.mapUrl));
+}
+// 5 — Wedding (sky + road + sign)
+{
+  const W = C.wedding;
+  chapter('pos-sky', .65, .83, cloud([h('h2', 'script sky-title', 'The Wedding'), h('p', 'sky-when', `${W.date}, at ${W.time}`)]));
+  chapter('pos-road', .65, .83, roadText([h('p', 'script', W.venue), h('p', '', W.address), h('p', '', `Reception: ${W.reception}`), h('p', '', `Dress code: ${W.dressCode}`)]));
+  chapter('pos-sign', .65, .83, sign(W.venue, W.mapUrl));
+}
+// 6 — Arrival
+{
+  const note = h('div', 'paper-note');
+  kids(note, [h('p', 'script', 'See you there'), h('p', '', `RSVP: ${C.rsvp.text}`), h('p', '', `Kindly reply by ${C.rsvp.by}`), h('p', 'small', 'Scroll on for our photos')]);
+  chapter('pos-bottom', .87, 2, note);
+}
+
+/* ---------------- gallery ---------------- */
+const photos = $('#photos'), lb = $('#lightbox'), lbImg = $('img', lb);
+C.gallery.forEach((g, i) => {
+  const b = h('button', 'photo'); b.type = 'button'; b.style.setProperty('--ar', g.ratio || '3 / 4');
+  if (g.src) {
+    const im = h('img'); im.src = g.src; im.alt = g.alt || ''; im.loading = 'lazy'; b.append(im); b.classList.add('has-img');
+    b.addEventListener('click', () => { lbImg.src = g.src; lbImg.alt = g.alt || ''; lb.showModal(); });
+  } else {
+    const ph = h('div', 'ph', `[Photo ${i + 1}]`); b.append(ph); b.setAttribute('aria-label', `Photo ${i + 1} placeholder`);
+  }
+  photos.append(b);
+});
+lb.addEventListener('click', () => lb.close());
+$('#gNames').textContent = `${C.groom} & ${C.bride}`;
+$('#replay').addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+
+/* ---------------- petals ---------------- */
+const pc = $('#petals'), px = pc.getContext('2d');
+let petals = [], PW = 0, PH = 0, dpr = 1;
+function sizePetals() { dpr = Math.min(devicePixelRatio || 1, 2); PW = frame.clientWidth; PH = frame.clientHeight; pc.width = PW * dpr; pc.height = PH * dpr; }
+const PCOL = ['#f6bfcb', '#fde6ea', '#ffffff', '#eba6ba', '#f4dcaa'];
+function petalStep(k) {
+  if (petals.length < 70 && Math.random() < .5 * k) petals.push({ x: Math.random() * PW, y: -10, r: 4 + Math.random() * 5, vy: .6 + Math.random(), vx: (Math.random() - .5) * .5, a: Math.random() * 6.28, va: (Math.random() - .5) * .08, ph: Math.random() * 6.28, c: PCOL[(Math.random() * PCOL.length) | 0] });
+  px.setTransform(dpr, 0, 0, dpr, 0, 0); px.clearRect(0, 0, PW, PH);
+  petals = petals.filter(q => q.y < PH + 12);
+  for (const q of petals) {
+    q.y += q.vy; q.ph += .03; q.x += q.vx + Math.sin(q.ph) * .5; q.a += q.va;
+    px.save(); px.translate(q.x, q.y); px.rotate(q.a); px.fillStyle = q.c; px.globalAlpha = .85;
+    px.beginPath(); px.ellipse(0, 0, q.r, q.r * .55, 0, 0, 6.283); px.fill(); px.restore();
+  }
+}
+
+/* ---------------- render: scroll progress -> scene ---------------- */
+const el = id => document.getElementById(id);
+const skyB = el('skyB'), warm = el('warm'), sun = el('sun'), cB = el('cloudsBack'), cF = el('cloudsFront'),
+      church = el('church'), glow = el('glow'), car = el('car'), hint = el('hint');
+const treeG = [0, 1, 2, 3].map(i => el('tr' + i)), treeCyc = [-1, -1, -1, -1];
+let ready = false;
+
+function render(p) {
+  skyB.style.opacity = smooth(.05, .95, p).toFixed(3);
+  warm.style.opacity = smooth(.1, 1, p).toFixed(3);
+  sun.style.transform = `translateY(${n(-p * 52)}px)`;
+  if (!reduce) {
+    cB.style.transform = `translateX(${n(lerp(-14, 26, p))}px)`;
+    cF.style.transform = `translateX(${n(lerp(24, -46, p))}px)`;
+  }
+  if (ready) {
+    const sc = 0.5 + 0.5 * Math.pow(p, 1.6);
+    church.style.transform = glow.style.transform = `scale(${sc.toFixed(4)})`;
+  }
+  glow.style.opacity = smooth(.55, .95, p).toFixed(3);
+  hint.style.opacity = (1 - smooth(.01, .05, p)).toFixed(2);
+
+  updateDashes(p);
+
+  for (let i = 0; i < TL; i++) {
+    const raw = p * TC + i / TL, phi = raw - Math.floor(raw), cyc = Math.floor(raw);
+    if (cyc !== treeCyc[i]) { treeCyc[i] = cyc; treeG[i].innerHTML = rowMarkup(ROWS[(cyc * 3 + i) % ROWS.length]); }
+    const z = ZMAX - (ZMAX - Z0) * phi, sc = Z0 / z;
+    treeG[i].setAttribute('transform', `translate(${n(200 - 200 * sc)} ${n(VPY - VPY * sc)}) scale(${sc.toFixed(4)})`);
+    treeG[i].setAttribute('opacity', (smooth(0, .08, phi) * (1 - smooth(.96, 1, phi))).toFixed(3));
+  }
+
+  // car: drives away along the road; slips into the church gate at the end
+  const pp = Math.min(p / .92, 1);
+  let s = .10 + .9 * Math.pow(1 - pp, 1.7);
+  const t = clamp((p - .92) / .06);
+  s *= lerp(1, .55, t);
+  const y = VPY + s * 345;
+  const bob = reduce ? 0 : Math.sin(p * 320) * 1.8, sway = reduce ? 0 : Math.sin(p * 140) * .7;
+  car.setAttribute('transform', `translate(200 ${n(y)}) scale(${s.toFixed(4)}) rotate(${sway.toFixed(2)}) translate(0 ${bob.toFixed(2)})`);
+  car.setAttribute('opacity', (1 - t).toFixed(2));
+
+  // chapters
+  for (const c of chaps) {
+    const fi = c.a < 0 ? 1 : smooth(c.a, c.a + .03, p), fo = c.b > 1 ? 0 : smooth(c.b - .03, c.b, p), o = fi * (1 - fo);
+    c.el.style.opacity = o.toFixed(3);
+    c.el.style.transform = reduce ? 'none' : `translateY(${n((1 - fi) * 22 - fo * 22)}px)`;
+    c.el.style.visibility = o > .02 ? 'visible' : 'hidden';
+    c.el.classList.toggle('on', o > .5);
+  }
+}
+
+/* ---------------- scroll loop (eased) ---------------- */
+let target = 0, cur = 0, raf = 0;
+function calcTarget() {
+  const r = journey.getBoundingClientRect(), total = journey.offsetHeight - stage.clientHeight;
+  target = clamp(-r.top / total);
+}
+function petalsActive() {
+  return !reduce && cur > .9 && journey.getBoundingClientRect().bottom > innerHeight * .2;
+}
+function loop() {
+  raf = 0;
+  const d = target - cur;
+  cur = Math.abs(d) < .0004 ? target : cur + d * .14;
+  render(cur);
+  const pa = petalsActive();
+  if (pa) petalStep(smooth(.9, .97, cur)); else if (petals.length) { petals = []; px.clearRect(0, 0, PW, PH); }
+  if (cur !== target || pa) raf = requestAnimationFrame(loop);
+}
+const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+addEventListener('scroll', () => { calcTarget(); kick(); }, { passive: true });
+addEventListener('resize', () => { fit(); sizePetals(); calcTarget(); kick(); });
+
+/* ---------------- boot ---------------- */
+(async function boot() {
+  fit(); sizePetals(); calcTarget(); cur = target; render(cur);
+  await Promise.race([document.fonts.ready, sleep(2500)]);
+  await sleep(900);                 // let the painted layers rasterize at full size first
+  ready = true; calcTarget(); cur = target; render(cur); kick();
+  const sp = el('splash'); sp.classList.add('done'); setTimeout(() => sp.remove(), 1000);
+})();
+})();
+</script>
+</body>
+</html>
