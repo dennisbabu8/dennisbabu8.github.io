@@ -87,11 +87,14 @@ a{color:inherit}
 .names{margin:.15em 0 0;font-weight:700;font-size:1.45rem;font-size:clamp(1.3rem,6.4cqw,1.9rem);letter-spacing:.05em}
 .date{margin:.2em 0 .55em;font-style:italic;font-weight:600;font-size:1.2rem;font-size:clamp(1.05rem,5cqw,1.35rem)}
 .note{margin:0 auto;max-width:30ch;font-weight:600;font-size:1.05rem;font-size:clamp(1rem,4.3cqw,1.2rem);line-height:1.35}
-.verse{margin:0 auto;max-width:25ch;font-style:italic;font-weight:600;font-size:1.3rem;font-size:clamp(1.2rem,5.6cqw,1.55rem);line-height:1.3}
+.verse{margin:0 auto;max-width:27ch;font-style:italic;font-weight:600;font-size:1.2rem;font-size:clamp(1.1rem,5cqw,1.4rem);line-height:1.3}
+.verse-ref{margin:.25em 0 0;font-size:1.8rem;font-size:clamp(1.6rem,8cqw,2.2rem);line-height:1}
 .verse-lead{margin:0 0 .25em;font-size:2rem;font-size:clamp(2rem,9.5cqw,2.8rem)}
 .fam{display:grid;grid-template-columns:1fr 1fr;gap:6cqw;text-align:center}
-.fam h2{font-size:1.7rem;font-size:clamp(1.6rem,8cqw,2.3rem);line-height:1.05}
-.fam ul{list-style:none;margin:.2em 0 0;padding:0;font-weight:600;font-size:1.02rem;font-size:clamp(1rem,4.4cqw,1.2rem);line-height:1.35}
+.fam h2{font-size:1.5rem;font-size:clamp(1.4rem,7cqw,2rem);line-height:1.05}
+.fam ul{list-style:none;margin:.2em 0 0;padding:0;font-weight:600;font-size:.95rem;font-size:clamp(.92rem,3.9cqw,1.08rem);line-height:1.25}
+.fam li{margin:0 0 .2em}
+.fam-home{margin:.3em 0 0;font-style:italic;font-weight:600;color:#6a5f7e;font-size:.9rem;font-size:clamp(.88rem,3.7cqw,1.02rem);line-height:1.2}
 .sky-title{font-size:2.6rem;font-size:clamp(2.4rem,12cqw,3.6rem);line-height:1}
 .sky-when{margin:.15em 0 0;font-style:italic;font-weight:600;font-size:1.15rem;font-size:clamp(1.1rem,5cqw,1.4rem)}
 .sky-extra{margin:.15em 0 0;font-weight:600;font-size:1rem;font-size:clamp(.95rem,4cqw,1.15rem)}
@@ -143,22 +146,23 @@ a{color:inherit}
 .gallery{width:min(100%,560px);margin:0 auto;padding:96px 6vw 110px;background:linear-gradient(#88ac76 0,var(--paper) 260px)}
 .g-title{font-size:3.6rem;font-size:clamp(3.2rem,15vw,4.6rem);line-height:1;text-align:center;color:var(--plum)}
 .g-sub{text-align:center;margin:.6em auto 0;max-width:30ch;font-style:italic;font-weight:600;color:var(--ink-soft);font-size:1.15rem}
-.photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:2.4rem;align-items:start}
-.photo{
-  display:block;width:100%;margin:0;padding:8px 8px 24px;border:0;cursor:default;text-align:center;
-  background:#fffdfa;box-shadow:0 8px 22px rgba(70,50,90,.18);transform:rotate(var(--r,0deg));color:#6a5f7e;
-}
-.photo:nth-child(odd){--r:-1.2deg}
-.photo:nth-child(even){--r:1deg;margin-top:30px}
-.photo.has-img{cursor:zoom-in}
-.photo img{display:block;width:100%;aspect-ratio:var(--ar);object-fit:cover}
-.ph{aspect-ratio:var(--ar);display:grid;place-items:center;font-style:italic;font-weight:600;
+.reel{margin:2.4rem -6vw 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:14px 0 26px;cursor:grab;--h:min(62vw,320px)}
+.reel:active{cursor:grabbing}
+.reel::-webkit-scrollbar{display:none}
+.track{display:flex;width:max-content;align-items:center}
+.slide{flex:0 0 auto;margin:0 16px 0 0;padding:8px 8px 22px;border:0;background:#fffdfa;box-shadow:0 8px 22px rgba(70,50,90,.18);transform:rotate(var(--r,0deg));color:#6a5f7e;cursor:inherit}
+.slide:nth-child(odd){--r:-1.2deg}
+.slide:nth-child(even){--r:1deg}
+.slide.has-img{cursor:zoom-in}
+.slide img{display:block;height:var(--h);width:auto;max-width:none;user-select:none;-webkit-user-drag:none}
+.ph{height:var(--h);width:calc(var(--h) * .75);display:grid;place-items:center;font-style:italic;font-weight:600;
   background:radial-gradient(60% 50% at 30% 30%,rgba(246,191,203,.7),transparent),radial-gradient(60% 55% at 75% 70%,rgba(201,196,238,.75),transparent),#f3e6ec}
+.reel-btns{display:flex;justify-content:center;gap:14px}
+.reel-btns button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.reel-btns button:hover{border-color:var(--plum);color:var(--plum)}
 .closing{text-align:center;margin-top:4rem}
 .with-love{margin:0;font-style:italic;font-weight:600;color:var(--ink-soft);font-size:1.2rem}
 .g-names{margin:.1em 0 .6em;font-size:3rem;line-height:1.1}
-.replay{margin-top:.8rem;padding:.55em 1.2em;border-radius:99px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-weight:700;color:var(--ink)}
-.replay:hover{border-color:var(--plum);color:var(--plum)}
 dialog{border:0;background:transparent;padding:0;max-width:94vw;max-height:92vh}
 dialog::backdrop{background:rgba(20,14,30,.82)}
 dialog img{display:block;max-width:94vw;max-height:88vh;border:8px solid #fff;cursor:zoom-out}
@@ -428,11 +432,14 @@ dialog img{display:block;max-width:94vw;max-height:88vh;border:8px solid #fff;cu
 <section class="gallery" id="gallery" aria-labelledby="gTitle">
   <h2 class="script g-title" id="gTitle">Our story</h2>
   <p class="g-sub">A few moments from the road that led us here.</p>
-  <div class="photos" id="photos"></div>
+  <div class="reel" id="reel" tabindex="0" aria-label="Photo album. Swipe or use the buttons to browse."><div class="track" id="track"></div></div>
+  <div class="reel-btns">
+    <button type="button" id="prev" aria-label="Previous photos"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" id="next" aria-label="Next photos"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
   <div class="closing">
     <p class="with-love">With love,</p>
     <p class="script g-names" id="gNames"></p>
-    <button class="replay" id="replay" type="button">Replay the drive</button>
   </div>
 </section>
 
@@ -450,32 +457,39 @@ const CONTENT = {
   monogram: 'D & E',
   groom: 'Dennis',
   bride: 'Emy',
-  weddingDate: '[DD Month YYYY]',
-  welcomeNote: '[Welcome note: we’re delighted to invite you to celebrate with us.]',
-  invitationLead: 'You’re invited',
-  invitationNote: '[Invitation note: a short message, verse or quote goes here]',
+  weddingDate: '16 January 2027',
+  welcomeNote: 'With hearts full of joy, we invite you to share in our wedding day.',
+  invitationNote: '“This is the day which the Lord has made; we will rejoice and be glad in it.”',
+  invitationRef: 'Psalms 118:24',
   families: {
-    groom: { title: 'Dennis’s family', members: ['[Father’s name]', '[Mother’s name]', '[Siblings]'] },
-    bride: { title: 'Emy’s family',    members: ['[Father’s name]', '[Mother’s name]', '[Siblings]'] }
+    groom: {
+      title: 'Dennis’s family',
+      members: ['Late Mr. Babu Sebastian', 'Mrs. Lissy Babu', 'Fr. Davis Vayalil CST', 'Dr. Ansa Rose Babu & Nikhil John'],
+      home: 'Vayalil House, Manimala'
+    },
+    bride: {
+      title: 'Emy’s family',
+      members: ['Mr. Johny Abraham', 'Mrs. Jessy Johny', 'Arya Johny & Baiju Cherian', 'Anju Johny'],
+      home: 'Pulickal House, Pala'
+    }
   },
   engagement: {
-    date: '[Date]', time: '[Time]',
-    venue: '[Engagement venue]', address: '[Street address, city]',
-    mapUrl: 'https://maps.google.com/?q=Engagement+venue'
+    date: '11 January 2027', time: '5:30 pm',
+    venue: 'St. Thomas Cathedral', address: 'Pala',
+    mapUrl: 'https://share.google/g26BMvCmmg3cLem0p'
   },
   wedding: {
-    date: '[Date]', time: '[Time]',
-    venue: '[Church name]', address: '[Street address, city]',
-    reception: '[Reception venue and time]', dressCode: '[Dress code, optional]',
-    mapUrl: 'https://maps.google.com/?q=Church'
+    date: '16 January 2027', time: '4:00 pm',
+    venue: 'Holy Magi Forane Church', address: 'Manimala',
+    reception: 'Church Parish Hall at 6:00 pm',
+    dressCode: '',   // leave empty to hide
+    mapUrl: 'https://maps.app.goo.gl/DNwuRaXRL5qd963Q6'
   },
-  rsvp: { text: '[Name and phone number]', by: '[RSVP by date]' },
-  gallery: [   // add image URLs in src to replace the placeholders
-    { src: '', alt: 'Dennis and Emy, photo 1', ratio: '3 / 4' },
-    { src: '', alt: 'Dennis and Emy, photo 2', ratio: '1 / 1' },
-    { src: '', alt: 'Dennis and Emy, photo 3', ratio: '4 / 5' },
-    { src: '', alt: 'Dennis and Emy, photo 4', ratio: '3 / 4' }
-  ]
+  // Album: upload photos named photo_1, photo_2, photo_3 ... into this folder.
+  // The page finds them automatically, so you never need to edit this list.
+  photoFolder: 'images/',
+  photoExts: ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG'],
+  photoMax: 60
 };
 
 /* ---------------- helpers ---------------- */
@@ -593,10 +607,10 @@ function sign(venue, url) {
   chapter('pos-sky', -1, .13, cloud([t, h('p', 'names', `${C.groom} & ${C.bride}`), h('p', 'date', C.weddingDate), h('p', 'note', C.welcomeNote)]));
 }
 // 2 — Invitation note (sky)
-chapter('pos-sky', .16, .27, cloud([h('p', 'script verse-lead', C.invitationLead), h('p', 'verse', C.invitationNote)]));
+chapter('pos-sky', .16, .27, cloud([h('p', 'verse', C.invitationNote), h('p', 'script verse-ref', C.invitationRef)]));
 // 3 — Families (sky)
 {
-  const col = f => { const d = h('div'); d.append(h('h2', 'script', f.title)); const ul = h('ul'); f.members.forEach(m => ul.append(h('li', '', m))); d.append(ul); return d; };
+  const col = f => { const d = h('div'); d.append(h('h2', 'script', f.title)); const ul = h('ul'); f.members.forEach(m => ul.append(h('li', '', m))); d.append(ul); if (f.home) d.append(h('p', 'fam-home', f.home)); return d; };
   chapter('pos-sky', .29, .41, cloud([kids(h('div', 'fam'), [col(C.families.groom), col(C.families.bride)])]));
 }
 // 4 — Engagement (sky + road + sign)
@@ -610,31 +624,100 @@ chapter('pos-sky', .16, .27, cloud([h('p', 'script verse-lead', C.invitationLead
 {
   const W = C.wedding;
   chapter('pos-sky', .65, .83, cloud([h('h2', 'script sky-title', 'The Wedding'), h('p', 'sky-when', `${W.date}, at ${W.time}`)]));
-  chapter('pos-road', .65, .83, roadText([h('p', 'script', W.venue), h('p', '', W.address), h('p', '', `Reception: ${W.reception}`), h('p', '', `Dress code: ${W.dressCode}`)]));
+  const lines = [h('p', 'script', W.venue), h('p', '', W.address), h('p', '', `Reception: ${W.reception}`)];
+  if (W.dressCode) lines.push(h('p', '', `Dress code: ${W.dressCode}`));
+  chapter('pos-road', .65, .83, roadText(lines));
   chapter('pos-sign', .65, .83, sign(W.venue, W.mapUrl));
 }
 // 6 — Arrival
 {
   const note = h('div', 'paper-note');
-  kids(note, [h('p', 'script', 'See you there'), h('p', '', `RSVP: ${C.rsvp.text}`), h('p', '', `Kindly reply by ${C.rsvp.by}`), h('p', 'small', 'Scroll on for our photos')]);
+  kids(note, [h('p', 'script', 'See you there'), h('p', 'small', 'Scroll on for our photos')]);
   chapter('pos-bottom', .87, 2, note);
 }
 
-/* ---------------- gallery ---------------- */
-const photos = $('#photos'), lb = $('#lightbox'), lbImg = $('img', lb);
-C.gallery.forEach((g, i) => {
-  const b = h('button', 'photo'); b.type = 'button'; b.style.setProperty('--ar', g.ratio || '3 / 4');
-  if (g.src) {
-    const im = h('img'); im.src = g.src; im.alt = g.alt || ''; im.loading = 'lazy'; b.append(im); b.classList.add('has-img');
-    b.addEventListener('click', () => { lbImg.src = g.src; lbImg.alt = g.alt || ''; lb.showModal(); });
-  } else {
-    const ph = h('div', 'ph', `[Photo ${i + 1}]`); b.append(ph); b.setAttribute('aria-label', `Photo ${i + 1} placeholder`);
-  }
-  photos.append(b);
-});
+/* ---------------- gallery: slowly drifting album ---------------- */
+const reel = $('#reel'), track = $('#track'), lb = $('#lightbox'), lbImg = $('img', lb);
 lb.addEventListener('click', () => lb.close());
 $('#gNames').textContent = `${C.groom} & ${C.bride}`;
-$('#replay').addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+
+async function exists(src) {
+  try { const r = await fetch(src, { method: 'HEAD' }); return r.ok && (r.headers.get('content-type') || '').startsWith('image/'); }
+  catch (e) { return new Promise(res => { const im = new Image(); im.onload = () => res(true); im.onerror = () => res(false); im.src = src; }); }
+}
+async function discoverPhotos() {         // finds photo_1, photo_2, ... until one is missing
+  const found = [];
+  for (let i = 1; i <= C.photoMax; i++) {
+    let hit = null;
+    for (const ext of C.photoExts) { const src = `${C.photoFolder}photo_${i}.${ext}`; if (await exists(src)) { hit = src; break; } }
+    if (!hit) break;
+    found.push({ src: hit, alt: `Dennis and Emy, photo ${i}` });
+  }
+  return found;
+}
+
+let setW = 0, pos = 0, holdUntil = 0, hovering = false, inView = false, lastT = 0, reelRaf = 0;
+const wrapPos = x => { if (!setW) return x; while (x >= 2 * setW) x -= setW; while (x < setW) x += setW; return x; };
+
+function buildReel(items) {
+  const base = items.slice();
+  while (items.length < 5) items = items.concat(base);   // very small albums still fill the strip
+  track.innerHTML = ''; setW = 0;
+  for (let c = 0; c < 3; c++) items.forEach((it, i) => {
+    const b = h('button', 'slide'); b.type = 'button';
+    if (it.src) {
+      const im = h('img'); im.src = it.src; im.alt = it.alt || ''; im.draggable = false; b.append(im); b.classList.add('has-img');
+      b.addEventListener('click', () => { lbImg.src = it.src; lbImg.alt = it.alt || ''; lb.showModal(); });
+    } else { b.append(h('div', 'ph', `[Photo ${i + 1}]`)); }
+    if (c) { b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); }
+    track.append(b);
+  });
+  requestAnimationFrame(layout);
+}
+function layout() {
+  const old = setW; setW = track.scrollWidth / 3;
+  if (!setW) return;
+  pos = old ? setW + ((pos - old) / old) * setW : setW * 1.5;
+  reel.scrollLeft = pos;
+}
+new ResizeObserver(layout).observe(track);
+
+const hold = () => { holdUntil = performance.now() + 3500; };
+['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(ev => reel.addEventListener(ev, hold, { passive: true }));
+reel.addEventListener('mouseenter', () => { hovering = true; });
+reel.addEventListener('mouseleave', () => { hovering = false; });
+reel.addEventListener('scroll', () => {
+  if (!setW) return;
+  if (Math.abs(reel.scrollLeft - pos) > 1.5) { pos = reel.scrollLeft; hold(); }
+  const w = wrapPos(pos); if (w !== pos) { pos = w; reel.scrollLeft = pos; }
+}, { passive: true });
+
+// mouse drag
+let drag = null, moved = false;
+reel.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; drag = { x: e.clientX, s: reel.scrollLeft }; moved = false; });
+addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 4) moved = true; reel.scrollLeft = drag.s - dx; });
+addEventListener('pointerup', () => { drag = null; });
+reel.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+
+// buttons
+const stepBy = dir => { hold(); reel.scrollBy({ left: dir * reel.clientWidth * .7, behavior: reduce ? 'auto' : 'smooth' }); };
+$('#prev').addEventListener('click', () => stepBy(-1));
+$('#next').addEventListener('click', () => stepBy(1));
+
+// gentle auto-drift while the album is on screen
+function reelTick(t) {
+  reelRaf = 0; if (!inView) return;
+  const dt = Math.min(48, t - (lastT || t)); lastT = t;
+  if (setW && !reduce && !hovering && t > holdUntil) { pos = wrapPos(pos + 0.03 * dt); reel.scrollLeft = pos; }   // about 30px per second
+  reelRaf = requestAnimationFrame(reelTick);
+}
+new IntersectionObserver(([e]) => {
+  inView = e.isIntersecting;
+  if (inView && !reelRaf) { lastT = 0; reelRaf = requestAnimationFrame(reelTick); }
+}).observe(reel);
+
+buildReel(Array.from({ length: 6 }, () => ({ src: '' })));      // placeholders until real photos are found
+discoverPhotos().then(found => { if (found.length) buildReel(found); });
 
 /* ---------------- petals ---------------- */
 const pc = $('#petals'), px = pc.getContext('2d');
