@@ -480,7 +480,7 @@ const CONTENT = {
   engagement: {
     date: '11 January 2027', time: '5:30 pm',
     venue: 'St. Thomas Cathedral', address: 'Pala',
-    mapUrl: 'https://share.google/g26BMvCmmg3cLem0p'
+    mapUrl: 'https://maps.app.goo.gl/JGuC7aXm9EE66LTq8'
   },
   wedding: {
     date: '16 January 2027', time: '4:00 pm',
@@ -825,7 +825,7 @@ const decodeImg = src => new Promise(res => {
   im.onerror = res; im.src = src;
 });
 (async function boot() {
-  const MIN = 4200, MAX = 11000, t0 = performance.now();
+  const MIN = 3000, MAX = 11000, t0 = performance.now();
   const root = document.documentElement, bar = $('#splash .bar i');
   const within = (p, ms) => Promise.race([p, sleep(ms)]);
   let done = 0; const TOTAL = 4;
